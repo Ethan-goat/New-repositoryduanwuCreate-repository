@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>端午安康 🎋</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="端午节祝福网页，适合长辈查看">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    background:#f7f2e6;
+    min-height:100vh;
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+    color:#3a2e1e;
+    overflow-x:hidden;
+  }
+  .weixin-tip{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(45,80,22,0.92);
+    z-index:9999;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    color:#fff;text-align:center;cursor:pointer;
+    transition:opacity 0.4s;
+  }
+  .weixin-tip.hidden{opacity:0;pointer-events:none}
+  .weixin-tip h1{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:15px;letter-spacing:4px}
+  .weixin-tip p{font-size:clamp(1.1rem,3vw,1.5rem);opacity:0.9;line-height:1.6}
+  .weixin-tip .tap-hint{
+    margin-top:25px;padding:14px 32px;
+    background:#d4a017;border-radius:50px;
+    font-size:1.1rem;font-weight:bold;
+    animation:pulse 1.5s infinite;
+  }
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  .container{max-width:640px;margin:0 auto;padding:20px 16px}
+  .hero{
+    background:linear-gradient(135deg,#2d5016,#4a7c28);
+    border-radius:24px;padding:35px 20px;text-align:center;
+    margin-bottom:24px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"🌿";position:absolute;top:10px;left:15px;font-size:32px;opacity:0.3;
+    animation:sway 4s ease-in-out infinite;
+  }
+  .hero::after{
+    content:"🌿";position:absolute;top:10px;right:15px;font-size:32px;opacity:0.3;
+    animation:sway 4s ease-in-out infinite reverse;
+  }
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  .hero h1{font-size:clamp(2rem,6vw,3.2rem);color:#fff;margin-bottom:10px;text-shadow:2px 2px 4px rgba(0,0,0,0.3)}
+  .hero p{color:#e8f5d8;font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:3px}
+
+  .card{
+    background:#fffef5;border-radius:20px;padding:28px 20px;margin-bottom:22px;
+    box-shadow:0 6px 20px rgba(90,70,40,0.12);border:2px solid #e8dfc8;
+  }
+  .card h2{font-size:clamp(1.4rem,4vw,1.9rem);color:#5a4520;margin-bottom:16px;text-align:center;letter-spacing:2px}
+  .card p{font-size:clamp(1.15rem,2.5vw,1.4rem);line-height:2;color:#4a3f30;text-align:justify;text-indent:2em}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:22px}
+  .zongzi{
+    background:#fff;border-radius:18px;padding:20px 12px;text-align:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.06);border:1.5px solid #e8dfc8;
+  }
+  .zongzi .icon{font-size:48px;display:block;margin-bottom:10px}
+  .zongzi h3{font-size:1.2rem;color:#5a4520;margin-bottom:6px}
+  .zongzi p{font-size:1rem;color:#6b5e4a;line-height:1.5}
+
+  .custom{
+    display:flex;align-items:flex-start;gap:16px;
+    background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.06);border:1.5px solid #e8dfc8;
+  }
+  .custom .emoji{font-size:36px;flex-shrink:0;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#f0e8d0;border-radius:50%}
+  .custom h3{font-size:1.15rem;color:#5a4520;margin-bottom:5px}
+  .custom p{font-size:1.05rem;color:#6b5e4a;line-height:1.6}
+
+  .btn-group{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:28px 0}
+  .big-btn{
+    padding:16px 30px;font-size:1.15rem;font-weight:bold;border:none;border-radius:50px;
+    cursor:pointer;font-family:inherit;letter-spacing:2px;transition:transform 0.2s;
+  }
+  .big-btn:active{transform:scale(0.97)}
+  .btn-gold{background:linear-gradient(135deg,#d4a017,#c4900f);color:#fff;box-shadow:0 4px 16px rgba(196,144,15,0.3)}
+  .btn-green{background:linear-gradient(135deg,#5a8a2a,#4a7820);color:#fff;box-shadow:0 4px 16px rgba(74,120,32,0.3)}
+
+  .footer{text-align:center;padding:30px 16px 40px;color:#7a6b55;font-size:0.95rem;line-height:1.6}
+
+  @media(max-width:480px){
+    .grid{grid-template-columns:1fr}
+    .card{padding:22px 16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="weixin-tip" id="overlay">
+  <h1>🎋 端午安康 🎋</h1>
+  <p>点击任意位置，开始浏览祝福</p>
+  <div class="tap-hint">👇 轻触屏幕 👇</div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <h1>粽叶飘香 · 岁岁安康</h1>
+    <p>端午佳节 · 龙舟竞渡 · 阖家团圆</p>
+  </div>
+
+  <div class="card">
+    <h2>🏮 节日祝福</h2>
+    <p>亲爱的长辈，端午节到了！粽叶包裹的是思念，糯米粘住的是安康。愿您身体硬朗，吃嘛嘛香；心情舒畅，笑口常开。艾草悬门，驱走病痛；香囊佩身，平安相伴。祝您端午安康，福寿绵长！</p>
+  </div>
+
+  <div class="grid">
+    <div class="zongzi"><span class="icon">🟢</span><h3>甜粽</h3><p>豆沙枣泥<br>甜在心间</p></div>
+    <div class="zongzi"><span class="icon">🟤</span><h3>咸粽</h3><p>鲜肉蛋黄<br>鲜美浓郁</p></div>
+    <div class="zongzi"><span class="icon">⚪</span><h3>白粽</h3><p>纯米原味<br>清淡养胃</p></div>
+    <div class="zongzi"><span class="icon">🟡</span><h3>杂粮粽</h3><p>八宝绿豆<br>健康养生</p></div>
+  </div>
+
+  <div class="card">
+    <h2>🎋 传统习俗</h2>
+    <div class="custom"><div class="emoji">🚣</div><div><h3>赛龙舟</h3><p>鼓声震天，百舟竞发。寓意团结拼搏，勇往直前。</p></div></div>
+    <div class="custom"><div class="emoji">🌿</div><div><h3>挂艾草</h3><p>门前挂艾，驱邪避疫。老辈人说能保全家平安。</p></div></div>
+    <div class="custom"><div class="emoji">🧵</div><div><h3>系五彩绳</h3><p>红黄白黑绿，五色护平安。老人常说戴了能防小人、保健康。</p></div></div>
+    <div class="custom"><div class="emoji">🥚</div><div><h3>吃粽子</h3><p>糯米裹粽叶，代代相传。寓意生活甜甜蜜蜜、团团圆圆。</p></div></div>
+  </div>
+
+  <div class="btn-group">
+    <button class="big-btn btn-gold" onclick="showBlessing()">📜 查看专属祝福</button>
+    <button class="big-btn btn-green" onclick="shareWechat()">📤 转发给家人</button>
+  </div>
+
+  <div class="footer">
+    <p>🌾 五月五，过端午 🌾</p>
+    <p>愿您：身康体健 · 心宽路广 · 岁岁平安</p>
+  </div>
+</div>
+
+<script>
+  // 微信自动播放修复
+  document.getElementById('overlay').addEventListener('click', function(){
+    this.classList.add('hidden');
+  });
+  document.getElementById('overlay').addEventListener('touchstart', function(){
+    this.classList.add('hidden');
+  });
+
+  // 祝福弹窗
+  function showBlessing(){
+    alert("🎋 祝您：\n\n身体像粽子一样结实\n生活像龙舟一样顺风顺水\n心情像艾草一样清新\n端午安康，全家幸福！");
+  }
+
+  // 微信转发适配
+  function shareWechat(){
+    if(navigator.share){
+      navigator.share({
+        title:'端午安康 🎋',
+        text:'长辈专属端午节祝福网页，点开就能看，字大清晰，祝端午安康！',
+        url:location.href
+      }).catch(()=>copyLink());
+    } else {
+      copyLink();
+    }
+  }
+  function copyLink(){
+    const text = location.href + '\n\n🎋 端午安康 · 阖家幸福 🎋';
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(text).then(()=>alert('链接已复制！\n在微信里长按粘贴发送给家人即可。'));
+    } else {
+      prompt('请点击复制，发送到微信：', text);
+    }
+  }
+</script>
+</body>
+</html>
